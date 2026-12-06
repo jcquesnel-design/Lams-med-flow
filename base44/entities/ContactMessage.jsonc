@@ -1,0 +1,75 @@
+{
+  "name": "ContactMessage",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Nom de la personne qui \u00e9crit"
+    },
+    "email": {
+      "type": "string",
+      "description": "Adresse e-mail de contact"
+    },
+    "phone": {
+      "type": "string",
+      "description": "T\u00e9l\u00e9phone (facultatif)"
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "patient",
+        "professionnel",
+        "etablissement"
+      ],
+      "default": "patient",
+      "description": "Profil de l'exp\u00e9diteur"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Objet de la demande"
+    },
+    "message": {
+      "type": "string",
+      "description": "Contenu du message"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "nouveau",
+        "traite"
+      ],
+      "default": "nouveau",
+      "description": "Suivi de la demande"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
